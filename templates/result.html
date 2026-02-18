@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Detector de Aves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                {% if error %}
+                <div class="card shadow">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">⚠️ Error</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-danger">{{ error }}</p>
+                        <p class="text-muted">Asegúrate de que los archivos del modelo existen en la carpeta <code>model/</code></p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">Volver</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">✅ Resultado del Análisis</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-5 mb-3 mb-md-0">
+                                <img src="{{ url_for('static', filename=image_path) }}" 
+                                     alt="Imagen analizada" 
+                                     class="img-fluid rounded border">
+                            </div>
+                            <div class="col-md-7">
+                                <div class="mb-3">
+                                    <h5 class="text-muted">Ave Detectada</h5>
+                                    <h3 class="text-primary">{{ class_name }}</h3>
+                                </div>
+                                <div class="mb-3">
+                                    <h5 class="text-muted">Confianza</h5>
+                                    <div class="progress" style="height: 25px;">
+                                        <div class="progress-bar bg-success" 
+                                             role="progressbar" 
+                                             style="width: {{ confidence }};">
+                                            {{ confidence }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="alert alert-info">
+                            <h5 class="alert-heading">🥗 Recomendación de Alimentación</h5>
+                            <p class="mb-0">{{ recommendation }}</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">
+                            Analizar otra imagen
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
